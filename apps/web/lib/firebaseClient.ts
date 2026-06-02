@@ -10,5 +10,25 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID ?? ''
 }
 
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApps()[0]
-export const auth = getAuth(app)
+let authInstance = null
+
+if (typeof window !== 'undefined') {
+  // Only initialize Firebase when a valid API key is present.
+  if (firebaseConfig.apiKey) {
+    const app = !getApps().length ? initializeApp(firebaseConfig) : getApps()[0]
+    try {
+      authInstance = getAuth(app)
+    } catch (err) {
+      // In development we want a helpful warning rather than throwing during SSR/hydration.
+      // The consuming components should handle a null `auth` value.
+      // eslint-disable-next-line no-console
+      console.warn('Firebase auth initialization failed:', err)
+      authInstance = null
+    }
+  } else {
+    // eslint-disable-next-line no-console
+    console.warn('Firebase not initialized: NEXT_PUBLIC_FIREBASE_API_KEY is missing')
+  }
+}
+
+export const auth = authInstance

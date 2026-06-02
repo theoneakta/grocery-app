@@ -1,6 +1,7 @@
 import { rebates } from '../../../data/rebates'
 import RebateCard from '../components/RebateCard'
 import AuthButtons from '../components/AuthButtons'
+import SharedList from '../components/SharedList'
 
 const features = [
   { title: 'Quebec grocery rebates', description: 'Browse current rebate programs for grocery categories in Quebec.' },
@@ -42,13 +43,7 @@ export default function HomePage() {
       <section className="list-preview">
         <h2>Your first shared list</h2>
         <p>Start a list, invite collaborators, and keep everyone updated in real time.</p>
-        <div className="list-card">
-          <div>
-            <strong>Weekly grocery list</strong>
-            <p>Milk, eggs, cheese, seasonal produce, and kitchen staples.</p>
-          </div>
-          <div className="badge">Shared</div>
-        </div>
+        <SharedList />
       </section>
     </main>
   )

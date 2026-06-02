@@ -1,0 +1,6 @@
+{
+  "name": "grocery-app-shared",
+  "private": true,
+  "version": "0.1.0",
+  "main": "src/types.ts"
+}
